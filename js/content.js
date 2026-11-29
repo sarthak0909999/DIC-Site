@@ -263,9 +263,9 @@ window.SITE_CONTENT = {
     form: {
       eyebrow: "03 / Admission enquiry",
       title: "Admission enquiry form",
-      note: "Enquiries are delivered to classeschemistry57@gmail.com. All fields are required. On first use, the recipient must approve the sender in the confirmation email from the form service.",
+      note: "Enquiries are delivered to classeschemistry57@gmail.com. All fields are required.",
       recipient: "classeschemistry57@gmail.com",
-      endpoint: "https://formsubmit.co/classeschemistry57@gmail.com",
+      endpoint: "https://formsubmit.co/4079edc4317b045662d4043a5e147e27",
       subject: "Admission enquiry — Delhi Institute of Chemistry",
       messages: {
         sending: "Sending your enquiry…",

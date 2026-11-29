@@ -53,7 +53,7 @@ Social links were removed at the client's request. The About faculty section was
 
 The enquiry form validates name, phone, email, programme and message in the browser, then POSTs to the FormSubmit endpoint for `classeschemistry57@gmail.com`. A successful response shows the sent confirmation; a failed request shows a prefilled `mailto:` fallback link so the enquiry can still reach the client. No success is claimed without a successful response.
 
-**First-use activation:** FormSubmit sends a confirmation email to `classeschemistry57@gmail.com` on the first submission. The recipient must approve the sender before further enquiries are forwarded. Change the endpoint, recipient and subject in `js/content.js` → `contact.form`.
+**Activation:** FormSubmit sent a confirmation email to `classeschemistry57@gmail.com` with a per-address token. The form action now uses that token URL (`https://formsubmit.co/4079edc4317b045662d4043a5e147e27`) instead of the naked email address, which is the fix FormSubmit instructs for this case. Change the endpoint, recipient and subject in `js/content.js` → `contact.form`. If the live domain later stops forwarding, re-activate the address from FormSubmit's confirmation email.
 
 ## Run locally
 
