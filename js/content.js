@@ -273,6 +273,7 @@ window.SITE_CONTENT = {
       subject: "Admission enquiry — Delhi Institute of Chemistry",
       messages: {
         sending: "Sending your enquiry…",
+        sendingSlow: "Still sending — FormSubmit can take a minute. Please wait…",
         success: "Enquiry sent. We'll get back to you shortly.",
         failure: "Automatic delivery failed. Use the prefilled email link below so your enquiry still reaches us.",
         emailLink: "Open email app",

@@ -171,12 +171,28 @@
     }
     setStatus("", "");
 
+    // FormSubmit regularly takes 20–90s to answer. Tell the visitor it is still
+    // working, and never leave the button disabled if the request never returns.
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var slowNote = setTimeout(function () {
+      setStatus(messages.sendingSlow || "Still sending — please wait…", "");
+    }, 12000);
+    var deadline = setTimeout(function () {
+      if (controller) controller.abort();
+    }, 90000);
+
+    function clearTimers() {
+      clearTimeout(slowNote);
+      clearTimeout(deadline);
+    }
+
     // FormSubmit's AJAX route answers {"success":"true"} only after the recipient
     // activates the address. Anything else is a failed delivery, never a sent enquiry.
     fetch(c.contact.form.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined,
     })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
@@ -195,6 +211,7 @@
         setStatus(messages.failure, "is-error", mailtoFallback(), messages.emailLink);
       })
       .finally(function () {
+        clearTimers();
         if (submitButton) {
           submitButton.disabled = false;
           submitButton.innerHTML = buttonHTML;
