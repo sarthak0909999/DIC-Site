@@ -157,27 +157,41 @@
     }
 
     var messages = c.contact.form.messages;
+    var payload = {};
+    controls.forEach(function (control) {
+      payload[control.getAttribute("name")] = control.value.trim();
+    });
+    payload._subject = c.contact.form.subject + " — " + (payload.studentName || "New enquiry");
+    payload._captcha = "false";
+    payload._template = "table";
+
     if (submitButton) {
       submitButton.disabled = true;
       submitButton.textContent = messages.sending;
     }
     setStatus("", "");
 
-    fetch(form.action, {
+    // FormSubmit's AJAX route answers {"success":"true"} only after the recipient
+    // activates the address. Anything else is a failed delivery, never a sent enquiry.
+    fetch(c.contact.form.endpoint, {
       method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" },
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
     })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.json().catch(function () { return {}; });
+        return response.json();
       })
       .then(function (result) {
-        if (result && result.status === "error") throw new Error("Delivery rejected");
+        if (!result || result.success !== "true") {
+          var detail = result && result.message ? ": " + result.message : "";
+          throw new Error("Delivery rejected" + detail);
+        }
         setStatus(messages.success, "is-ok");
         form.reset();
       })
-      .catch(function () {
+      .catch(function (error) {
+        if (window.console && console.warn) console.warn("Enquiry delivery failed:", error);
         setStatus(messages.failure, "is-error", mailtoFallback(), messages.emailLink);
       })
       .finally(function () {

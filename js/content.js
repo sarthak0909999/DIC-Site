@@ -265,7 +265,11 @@ window.SITE_CONTENT = {
       title: "Admission enquiry form",
       note: "Enquiries are delivered to classeschemistry57@gmail.com. All fields are required.",
       recipient: "classeschemistry57@gmail.com",
-      endpoint: "https://formsubmit.co/4079edc4317b045662d4043a5e147e27",
+      // FormSubmit's AJAX route returns JSON. The bare /<token> path is an activation
+      // link, not a form endpoint — posting to it serves the homepage and fakes success.
+      endpoint: "https://formsubmit.co/ajax/classeschemistry57@gmail.com",
+      // Native POST target for the no-JS path; the browser fetch uses `endpoint` above.
+      htmlEndpoint: "https://formsubmit.co/classeschemistry57@gmail.com",
       subject: "Admission enquiry — Delhi Institute of Chemistry",
       messages: {
         sending: "Sending your enquiry…",

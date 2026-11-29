@@ -371,7 +371,7 @@
       '<section class="section" id="enquiry"><div class="container enquiry-grid">' +
       '<div class="enquiry-intro">' + sectionHead(k.form.eyebrow, k.form.title) +
       note(k.form.note) + "</div>" +
-      '<form class="enquiry-form" id="enquiry-form" action="' + esc(k.form.endpoint) +
+      '<form class="enquiry-form" id="enquiry-form" action="' + esc(k.form.htmlEndpoint) +
       '" method="POST" novalidate>' +
       '<input type="hidden" name="_subject" value="' + esc(k.form.subject) + '" />' +
       '<input type="hidden" name="_captcha" value="false" />' +

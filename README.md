@@ -51,9 +51,9 @@ Social links were removed at the client's request. The About faculty section was
 
 ## Form behaviour
 
-The enquiry form validates name, phone, email, programme and message in the browser, then POSTs to the FormSubmit endpoint for `classeschemistry57@gmail.com`. A successful response shows the sent confirmation; a failed request shows a prefilled `mailto:` fallback link so the enquiry can still reach the client. No success is claimed without a successful response.
+The enquiry form validates name, phone, email, programme and message in the browser, then POSTs JSON to FormSubmit's AJAX endpoint (`https://formsubmit.co/ajax/classeschemistry57@gmail.com`). The native form action still points at the plain endpoint for the no-JS path. Only `{"success":"true"}` is treated as delivered; any other response or network error shows a prefilled `mailto:` fallback so the enquiry can still reach the client. No success is claimed without a successful response.
 
-**Activation:** FormSubmit sent a confirmation email to `classeschemistry57@gmail.com` with a per-address token. The form action now uses that token URL (`https://formsubmit.co/4079edc4317b045662d4043a5e147e27`) instead of the naked email address, which is the fix FormSubmit instructs for this case. Change the endpoint, recipient and subject in `js/content.js` → `contact.form`. If the live domain later stops forwarding, re-activate the address from FormSubmit's confirmation email.
+**One-time activation:** FormSubmit emails an "Activate Form" link to `classeschemistry57@gmail.com`. Until that link is opened, the AJAX route returns `{"success":"false","message":"This form needs Activation..."}` and nothing is forwarded. The former `https://formsubmit.co/4079edc4317b045662d4043a5e147e27` value was the activation token, not a form endpoint — posting to it serves FormSubmit's homepage and produced a false "sent" state. Change the endpoint, recipient and subject in `js/content.js` → `contact.form`.
 
 ## Run locally
 
