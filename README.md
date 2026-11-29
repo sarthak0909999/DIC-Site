@@ -1,0 +1,83 @@
+# Delhi Institute of Chemistry — Website
+
+Approved direction: **Concept 03 — The Ledger**. Static HTML + CSS + vanilla JavaScript.
+Three pages. No build step, no framework, no paid dependency. Original prototype is preserved in `_original-backup/`.
+
+## Files
+
+| Path | Role |
+|---|---|
+| `index.html` | Home — identity, programmes, method, numbers, admissions CTA. |
+| `about.html` | Introduction, vision/mission, philosophy, achievements, faculty, programme support. |
+| `contact.html` | Centre details, map placeholder, admission enquiry form. |
+| `css/style.css` | Navy/paper/gold token system, ruled layout, responsive rules, reduced-motion. |
+| `js/content.js` | **Single source of truth** for all copy, links, programme options and image slots. |
+| `js/components.js` | Reusable header, footer, media slot, button, section head and page renderers. |
+| `js/main.js` | Mount, mobile nav, course handoff, form validation. |
+| `assets/logo.png` | Supplied logo, white background removed — used in header and footer. |
+| `assets/logo-mark.png`, `favicon.png` | Cropped emblem and browser favicon. |
+| `assets/about-portrait.jpg` | Supplied About-page portrait, resized to 720px wide (~71 KB). |
+| `assets/about-classroom.jpg` | Supplied classroom photo for the About introduction, resized to 1000px wide (~69 KB). |
+| `assets/home-intro-team.jpg` | Supplied team photo for the Home introduction, resized to 900px wide (~75 KB). |
+| `assets/home-hero-team.jpg` | Supplied group photo for the Home hero, resized to 1000px wide (~95 KB). |
+| `assets/achievement-bits.jpg`, `assets/achievement-neet.jpg` | Supplied student-achievement photos for the Home section. |
+| `assets/program-admissions.jpg`, `assets/program-three-month.jpg` | Supplied posters for the About "Programmes & admissions" cards. |
+| `assets/support-syllabus.webp`, `support-doubt.jpg`, `support-revision.jpg`, `support-books.jpg` | Supplied images for the four About programme-support cards. |
+| `assets/course-school.jpg`, `course-jee-neet.png`, `course-classes-11-12.jpg`, `course-intensive.webp` | Supplied icons for the four Home course rows. |
+| `robots.txt` | Crawler directive. |
+
+## Content status
+
+Populated from client-supplied information: institute name and tagline, subjects and boards, four programmes, batch options, the intensive syllabus cycle, admission months, faculty strength by subject, board-score range, teaching philosophy and both Gurugram centres, plus phone numbers.
+
+Email (`classeschemistry57@gmail.com`) and the Google Maps link are live in the config, with `mailto:`/`target="_blank"` links in the contact page and footer. The map frame now opens the supplied Google Maps URL in a new tab.
+
+The Home testimonial section has been replaced with a **Student Achievements** section holding the two supplied photos (BITS selections and NEET selections).
+
+Social links were removed at the client's request. The About faculty section was replaced with "Programmes & admissions" using the two supplied posters. No bracketed image placeholders remain on the live pages; no names or reviews have been invented, and achievement captions carry no year.
+
+## Replace a placeholder
+
+1. Open `js/content.js` and edit the bracketed token.
+2. For an image slot, set `src` to the real file path (e.g. `assets/classroom.jpg`). The labelled dashed frame is replaced by a lazy-loaded `<img>` with the configured `alt`.
+3. To change the map destination, edit `contact.map.href` in `js/content.js`. To swap it for a full embed, replace the `.map-frame` anchor in `js/components.js`.
+4. Save. No HTML edits are needed for ordinary copy changes.
+
+## Navigation and links
+
+- `Home` → `index.html` · `About` → `about.html` · `Courses` → `index.html#courses` · `Contact` → `contact.html`
+- `Admission Enquiry` and all CTAs → `contact.html#enquiry`
+- The homepage course selector carries the chosen programme to the form via `?course=…`.
+
+## Form behaviour
+
+The enquiry form validates name, phone, email, programme and message in the browser, then POSTs to the FormSubmit endpoint for `classeschemistry57@gmail.com`. A successful response shows the sent confirmation; a failed request shows a prefilled `mailto:` fallback link so the enquiry can still reach the client. No success is claimed without a successful response.
+
+**First-use activation:** FormSubmit sends a confirmation email to `classeschemistry57@gmail.com` on the first submission. The recipient must approve the sender before further enquiries are forwarded. Change the endpoint, recipient and subject in `js/content.js` → `contact.form`.
+
+## Run locally
+
+Open `index.html` directly, or:
+
+```powershell
+python -m http.server 8765
+# http://127.0.0.1:8765/index.html
+```
+
+Deploy by uploading the folder to any static host. No build, environment variables or server runtime. Fonts load from Google Fonts; self-host if the site must work fully offline.
+
+## Verification performed
+
+- `node --check` passed on all three JS files.
+- Browser render of all three pages: no console errors, no horizontal overflow at desktop and at a 390px frame.
+- All anchors resolve to a real file, fragment, `tel:` or `mailto:` target; no `href="#"`.
+- Mobile navigation toggles `aria-expanded` and opens/closes correctly.
+- Form: empty submit produces five field errors; valid submit produces the honest preview status and no field errors.
+- Lighthouse over local HTTP: Accessibility 1.00, Best Practices 1.00, SEO 1.00.
+
+## Known limitations
+
+- No custom backend or CMS — content editing is a `js/content.js` edit. Form delivery uses the free FormSubmit service and depends on its availability and first-use approval.
+- Imagery, email, timings, map embed and testimonials are still placeholders.
+- Google Fonts is an external dependency.
+- No student portal, payment, LMS or admin features — outside the agreed scope.

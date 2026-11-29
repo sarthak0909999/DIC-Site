@@ -1,0 +1,4 @@
+_original-backup/
+*.log
+.DS_Store
+Thumbs.db
