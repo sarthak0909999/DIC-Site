@@ -35,11 +35,11 @@ Populated from client-supplied information: institute name and tagline, subjects
 
 Email (`classeschemistry57@gmail.com`) and the Google Maps link are live in the config, with `mailto:`/`target="_blank"` links in the contact page and footer. The contact map shows a live satellite view with the "Open in Google Maps" button layered over it; set `contact.map.imageSrc` to a local image file to swap in a static map instead.
 
-The Home **Student Achievements** section holds the two supplied photos (BITS selections and NEET selections), followed by a **Student Testimonials** section with three clearly marked review placeholders and a configurable "Read All Google Reviews" button that opens in a new tab. No review text has been invented; real quotes must be entered in `js/content.js` → `home.reviews.items`.
+The Home **Student Achievements** section holds the two supplied photos (BITS selections and NEET selections), followed by a **Student Testimonials** section carrying three genuine reviews copied from the verified Google Maps listing (Chemistry institute of Delhi, Place ID `ChIJh_DgDZYjDTkRo0g8EYyzjL8`). Each card shows the real reviewer name, 5-star rating, relative date as displayed by Google and exact review text. These are static snapshots in `js/content.js` → `home.reviews.items`, not a live Places API feed. The "Read All Google Reviews" button opens the verified listing; "Write a Review" opens the write-review URL.
 
 The new **Publications** page is driven by `js/content.js` → `publications.books`. Add an object to that array to publish another title without touching layout code. Covers are the four client-supplied images; publisher and purchase links remain bracketed/empty until the client supplies them. The About the Author section now carries the client-approved biography of V. K. Sharma and his supplied portrait, with a subtle one-time entrance animation.
 
-Social links were removed at the client's request. The About faculty section was replaced with "Programmes & admissions" using the two supplied posters. No names, reviews or publication details have been invented, and achievement captions carry no year.
+Social links were removed at the client's request. The About faculty section was replaced with "Programmes & admissions" using the two supplied posters. No names or publication details have been invented, and achievement captions carry no year.
 
 ## Replace a placeholder
 
@@ -83,6 +83,6 @@ Deploy by uploading the folder to any static host. No build, environment variabl
 ## Known limitations
 
 - No custom backend or CMS — content editing is a `js/content.js` edit. Form delivery uses the free FormSubmit service and depends on its availability and first-use approval.
-- Imagery, email, timings, map embed and testimonials are still placeholders.
+- Faculty imagery and social links are still placeholders. Reviews are static snapshots and will need refreshing manually unless a Places API endpoint is added.
 - Google Fonts is an external dependency.
 - No student portal, payment, LMS or admin features — outside the agreed scope.

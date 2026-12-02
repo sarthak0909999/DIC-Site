@@ -185,12 +185,15 @@
     }).join("");
 
     var reviews = h.reviews.items.map(function (item) {
+      var rating = Math.max(0, Math.min(5, Number(item.rating) || 5));
       return (
         '<article class="review-card">' +
-        '<span class="review-card__mark" aria-hidden="true">&ldquo;</span>' +
+        '<div class="review-card__stars" role="img" aria-label="' + rating + ' out of 5 stars">' +
+        "★★★★★".slice(0, rating) + "</div>" +
         '<p class="review-card__quote">' + esc(item.quote) + "</p>" +
         '<div class="review-card__by"><strong>' + esc(item.name) + "</strong><span>" +
-        esc(item.course) + "</span></div></article>"
+        esc(item.source || "Google review") + (item.date ? " · " + esc(item.date) : "") +
+        "</span></div></article>"
       );
     }).join("");
 
