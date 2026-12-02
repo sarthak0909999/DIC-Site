@@ -133,8 +133,10 @@ window.SITE_CONTENT = {
       eyebrow: "06 / Student testimonials",
       title: "In their words",
       description: "Real reviews are published from Google only. The cards below are clearly marked placeholders until client-approved quotes are supplied.",
-      googleReviewsUrl: "https://search.google.com/local/writereview?placeid=ChIJh_DgDZYjDTkRo0g8EYyzjL8",
+      googleReviewsUrl: "https://www.google.com/maps/place/Chemistry+institute+of+Delhi/@28.4260099,77.0935535,962m/data=!3m1!1e3!4m6!3m5!1s0x390d23960de0f087:0xbf8cb38c113c48a3!8m2!3d28.4260099!4d77.0935535!16s%2Fg%2F11_0kxvmvj?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
       button: { label: "Read All Google Reviews" },
+      writeReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJh_DgDZYjDTkRo0g8EYyzjL8",
+      writeReviewButton: { label: "Write a Review" },
       note: "No student reviews have been invented. Each card is a placeholder awaiting a client-approved quote, name and course.",
       items: [
         { name: "[STUDENT NAME]", course: "[COURSE / EXAM]", quote: "[REVIEW TEXT]" },

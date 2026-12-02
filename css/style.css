@@ -280,7 +280,7 @@ p:last-child { margin-bottom: 0; }
 .review-card__by { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .review-card__by strong { font-weight: 600; color: var(--navy); }
 .review-card__by span { color: var(--muted); }
-.review-actions { margin-top: 28px; }
+.review-actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 
 /* ---------------- Admission CTA ---------------- */
 .admission-cta { background: var(--navy); color: rgba(255, 255, 255, 0.78); padding: clamp(56px, 7vw, 88px) 0; }

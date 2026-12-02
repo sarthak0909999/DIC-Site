@@ -249,6 +249,7 @@
       '<div class="review-grid">' + reviews + "</div>" +
       '<div class="review-actions">' +
       externalButton(h.reviews.button, h.reviews.googleReviewsUrl, "btn btn--primary") +
+      externalButton(h.reviews.writeReviewButton, h.reviews.writeReviewUrl, "btn btn--text") +
       "</div></div></section>" +
 
       '<section class="admission-cta"><div class="container admission-cta__inner">' +
