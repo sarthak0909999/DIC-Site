@@ -26,17 +26,18 @@ Four pages. No build step, no framework, no paid dependency. Original prototype 
 | `assets/support-syllabus.webp`, `support-doubt.jpg`, `support-revision.jpg`, `support-books.jpg` | Supplied images for the four About programme-support cards. |
 | `assets/course-school.jpg`, `course-jee-neet.png`, `course-classes-11-12.jpg`, `course-intensive.webp` | Supplied icons for the four Home course rows. |
 | `assets/book-ncert-tract.jpg`, `book-37-years.jpg`, `book-9th-foundation.jpg`, `book-10th-foundation.jpg` | Supplied book covers for the Publications page, resized to 700px wide. |
+| `assets/contact-map-satellite.jpg` | Satellite map view behind the overlaid Google Maps link on the Contact page. |
 | `robots.txt` | Crawler directive. |
 
 ## Content status
 
 Populated from client-supplied information: institute name and tagline, subjects and boards, four programmes, batch options, the intensive syllabus cycle, admission months, faculty strength by subject, board-score range, teaching philosophy and both Gurugram centres, plus phone numbers.
 
-Email (`classeschemistry57@gmail.com`) and the Google Maps link are live in the config, with `mailto:`/`target="_blank"` links in the contact page and footer. The map frame now opens the supplied Google Maps URL in a new tab.
+Email (`classeschemistry57@gmail.com`) and the Google Maps link are live in the config, with `mailto:`/`target="_blank"` links in the contact page and footer. The contact map shows a live satellite view with the "Open in Google Maps" button layered over it; set `contact.map.imageSrc` to a local image file to swap in a static map instead.
 
 The Home **Student Achievements** section holds the two supplied photos (BITS selections and NEET selections), followed by a **Student Testimonials** section with three clearly marked review placeholders and a configurable "Read All Google Reviews" button that opens in a new tab. No review text has been invented; real quotes must be entered in `js/content.js` → `home.reviews.items`.
 
-The new **Publications** page is driven by `js/content.js` → `publications.books`. Add an object to that array to publish another title without touching layout code. Covers are the four client-supplied images. Publisher, author biography and purchase links remain bracketed/empty until the client supplies them.
+The new **Publications** page is driven by `js/content.js` → `publications.books`. Add an object to that array to publish another title without touching layout code. Covers are the four client-supplied images; publisher and purchase links remain bracketed/empty until the client supplies them. The About the Author section now carries the client-approved biography of V. K. Sharma and his supplied portrait, with a subtle one-time entrance animation.
 
 Social links were removed at the client's request. The About faculty section was replaced with "Programmes & admissions" using the two supplied posters. No names, reviews or publication details have been invented, and achievement captions carry no year.
 

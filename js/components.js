@@ -389,10 +389,15 @@
       '<section class="section section--tint" id="location"><div class="container">' +
       sectionHead(k.map.eyebrow, k.map.title) +
       note(k.map.note) +
-      '<a class="map-frame" href="' + esc(k.map.href) + '" target="_blank" rel="noopener" ' +
+      '<div class="map-frame">' +
+      (k.map.imageSrc
+        ? '<img class="map-frame__image" src="' + esc(k.map.imageSrc) + '" alt="Map of the institute location" loading="lazy" />'
+        : '<iframe class="map-frame__embed" src="' + esc(k.map.embedSrc) +
+          '" title="Satellite map of the institute location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>') +
+      '<a class="map-frame__overlay" href="' + esc(k.map.href) + '" target="_blank" rel="noopener" ' +
       'aria-label="' + esc(k.map.label + " (opens in a new tab)") + '">' +
-      '<span class="map-frame__pin" aria-hidden="true"></span>' +
       '<span class="map-frame__label">' + esc(k.map.label) + " &rarr;</span></a>" +
+      "</div>" +
       "</div></section>" +
 
       '<section class="section" id="enquiry"><div class="container enquiry-grid">' +
@@ -465,12 +470,13 @@
       note(p.collectionNote) +
       '<div class="book-grid">' + cards + "</div></div></section>" +
 
-      '<section class="section"><div class="container split">' +
+      '<section class="section author-intro"><div class="container split author-intro__inner">' +
       '<div class="split__media">' + mediaSlot(p.author.image, "media-slot--portrait") + "</div>" +
       '<div class="split__copy">' +
       sectionHead(p.author.eyebrow, p.author.name) +
       '<p class="author-role">' + esc(p.author.role) + "</p>" +
-      "<p>" + esc(p.author.bio) + "</p></div></div></section>" +
+      p.author.bio.map(function (paragraph) { return "<p>" + esc(paragraph) + "</p>"; }).join("") +
+      "</div></div></section>" +
 
       '<section class="admission-cta"><div class="container admission-cta__inner">' +
       '<div><h2>' + esc(p.cta.title) + "</h2><p>" + esc(p.cta.body) + "</p></div>" +

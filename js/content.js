@@ -273,7 +273,9 @@ window.SITE_CONTENT = {
       title: "Our centres in Gurugram",
       label: "Open in Google Maps",
       href: "https://maps.app.goo.gl/9HA5YzBd9STWEvPd9",
-      note: "Opens the institute's Google Maps location in a new tab.",
+      embedSrc: "https://www.google.com/maps/embed?pb=!1m5!1m4!1i14!2i23401!3i13683!4i128!2m2!1e1!3i1017!3m9!2sen!3sin!5e1105!12m1!1e4!12m1!1e47!12m1!1e3!4e0!5m1!1e0!23i1368782!23i1368785!23i4861626!23i10211310!23i1381938!23i47054629!23i47029525!23i72272233!23i72272234!23i72272236!23i94255677!23i72860224!23i100760045!23i100799651!23i72549439!23i100760094",
+      imageSrc: "assets/contact-map-satellite.jpg",
+      note: "Satellite map view. Click anywhere on the map to open the location in Google Maps.",
     },
     form: {
       eyebrow: "03 / Admission enquiry",
@@ -329,9 +331,16 @@ window.SITE_CONTENT = {
     author: {
       eyebrow: "02 / About the author",
       name: "V. K. Sharma",
-      role: "Director · Ex Faculty, International School",
-      bio: "[AUTHOR BIOGRAPHY — add the client-approved biography here.]",
-      image: { label: "[AUTHOR IMAGE]", alt: "Author image placeholder", src: "" },
+      role: "Chemistry Educator | Author | Legal Professional",
+      bio: [
+        "Mr. V. K. Sharma is an experienced Chemistry educator with an academic background in Industrial Chemistry and professional experience across the pharmaceutical and chemical industries.",
+        "After beginning his career in 1990, he eventually discovered his true passion in teaching. Over the years, he has guided thousands of students towards successful careers in medicine, engineering and other professional fields.",
+        "As of 2026, more than 4,000 students have benefited from his guidance, with many becoming doctors, engineers and IIT graduates.",
+        "Encouraged by Mr. Lakhmir Singh and Mrs. Manjeet Kaur, he authored Chemistry books for Classes 9, 10, 11 and 12, including NEET entrance examination preparation.",
+        "He also completed his legal education in 2003 and enrolled with the Bar Council of Delhi, specialising in Forensic Science.",
+        "Despite his diverse professional experience, teaching remains his greatest passion.",
+      ],
+      image: { label: "[AUTHOR IMAGE]", alt: "Portrait of V. K. Sharma", src: "assets/about-portrait.jpg" },
     },
     cta: {
       title: "Want to know more about our books?",

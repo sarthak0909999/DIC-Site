@@ -59,8 +59,19 @@
     });
   }
 
-  /* Content stays visible at all times. The brief excludes scroll-reveal animation;
-     only hover and focus transitions are used. */
+  /* Content stays visible at all times. Only the dedicated author intro animates on entry. */
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var authorIntro = app.querySelector(".author-intro");
+  if (authorIntro && !reducedMotion && "IntersectionObserver" in window) {
+    var authorObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-entered");
+        authorObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    authorObserver.observe(authorIntro);
+  }
 
   /* ---------------- Enquiry form: validate, send, honest fallback ---------------- */
   var form = app.querySelector("#enquiry-form");
