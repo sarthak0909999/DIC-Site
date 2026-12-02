@@ -267,6 +267,21 @@ p:last-child { margin-bottom: 0; }
 .achievement-card__body h3 { margin-bottom: 8px; }
 .achievement-card__body p { color: var(--muted); font-size: 14px; }
 
+/* ---------------- Student testimonials ---------------- */
+.review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.review-card {
+  background: var(--white); border: 1px solid var(--rule); padding: 32px 28px;
+  display: flex; flex-direction: column; min-height: 240px;
+  transition: border-color var(--t), transform var(--t);
+}
+.review-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.review-card__mark { font-family: var(--serif); font-size: 44px; line-height: 0.7; color: var(--gold-ink); }
+.review-card__quote { font-family: var(--serif); font-size: 17px; color: var(--ink); margin: 18px 0 24px; }
+.review-card__by { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.review-card__by strong { font-weight: 600; color: var(--navy); }
+.review-card__by span { color: var(--muted); }
+.review-actions { margin-top: 28px; }
+
 /* ---------------- Admission CTA ---------------- */
 .admission-cta { background: var(--navy); color: rgba(255, 255, 255, 0.78); padding: clamp(56px, 7vw, 88px) 0; }
 .admission-cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
@@ -349,6 +364,28 @@ textarea.field-control { resize: vertical; }
 .form-status a { color: var(--navy); font-weight: 600; text-decoration: underline; }
 .btn[disabled] { opacity: 0.6; cursor: wait; }
 
+/* ---------------- Publications page ---------------- */
+.featured-book { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.featured-book__cover .book-cover { width: 100%; max-width: 380px; }
+.book-cover { aspect-ratio: auto; height: auto; object-fit: contain; background: #f4f5f7; }
+.book-cover.media-slot { aspect-ratio: 3 / 4; }
+.book-meta { display: grid; gap: 10px; margin: 20px 0; }
+.book-meta div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.book-meta dt { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; }
+.book-meta dd { margin: 0; font-size: 14px; color: var(--ink); }
+.featured-book__body p, .book-card__body > p { color: var(--muted); }
+.book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.book-card {
+  background: var(--white); border: 1px solid var(--rule);
+  transition: border-color var(--t), transform var(--t);
+}
+.book-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.book-card .book-cover { width: 100%; }
+.book-card__body { padding: 24px 24px 28px; }
+.book-card__subject { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); font-weight: 600; margin-bottom: 8px; }
+.book-card__body h3 { font-size: 19px; margin-bottom: 4px; }
+.author-role { color: var(--gold-ink); font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+
 /* ---------------- Footer ---------------- */
 .site-footer { background: var(--navy-deep); color: rgba(255, 255, 255, 0.66); padding: clamp(56px, 7vw, 84px) 0 24px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; }
@@ -365,7 +402,7 @@ textarea.field-control { resize: vertical; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1040px) {
-  .feature-grid, .stat-grid, .achievement-card-grid, .program-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-grid, .stat-grid, .achievement-card-grid, .program-card-grid, .review-grid, .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature, .stat { border-right: 0; border-bottom: 1px solid var(--rule); padding-left: 0 !important; padding-right: 20px; }
   .feature:nth-child(even), .stat:nth-child(even) { padding-left: 24px !important; border-left: 1px solid var(--rule); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -384,7 +421,7 @@ textarea.field-control { resize: vertical; }
   .hero-copy h1 { max-width: 20ch; }
   .intro-media, .split__media { max-width: 520px; }
   .tick-list--wide { grid-template-columns: 1fr; }
-  .achievement { grid-template-columns: 1fr; }
+  .achievement, .featured-book { grid-template-columns: 1fr; }
   .facility-grid { grid-template-columns: 1fr; }
   .quick-enquiry__label { margin-right: 0; flex-basis: 100%; }
 }
@@ -397,7 +434,7 @@ textarea.field-control { resize: vertical; }
   .hero { padding-top: 44px; }
   .course-row { grid-template-columns: 1fr; gap: 14px; }
   .course-row__icon { width: 60px; height: 60px; }
-  .feature-grid, .stat-grid, .achievement-card-grid, .program-card-grid, .two-col__grid, .footer-grid { grid-template-columns: 1fr; }
+  .feature-grid, .stat-grid, .achievement-card-grid, .program-card-grid, .review-grid, .book-grid, .two-col__grid, .footer-grid { grid-template-columns: 1fr; }
   .feature:nth-child(even), .stat:nth-child(even) { padding-left: 0 !important; border-left: 0; }
   .detail-row { grid-template-columns: 1fr; gap: 4px; }
   .map-frame { aspect-ratio: 4 / 3; }

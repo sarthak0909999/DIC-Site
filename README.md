@@ -1,15 +1,16 @@
 # Delhi Institute of Chemistry — Website
 
 Approved direction: **Concept 03 — The Ledger**. Static HTML + CSS + vanilla JavaScript.
-Three pages. No build step, no framework, no paid dependency. Original prototype is preserved in `_original-backup/`.
+Four pages. No build step, no framework, no paid dependency. Original prototype is preserved in `_original-backup/`.
 
 ## Files
 
 | Path | Role |
 |---|---|
 | `index.html` | Home — identity, programmes, method, numbers, admissions CTA. |
-| `about.html` | Introduction, vision/mission, philosophy, achievements, faculty, programme support. |
-| `contact.html` | Centre details, map placeholder, admission enquiry form. |
+| `about.html` | Introduction, vision/mission, philosophy, achievements, programmes & admissions, programme support. |
+| `publications.html` | Featured book, responsive book collection, author introduction. |
+| `contact.html` | Centre details, map link, admission enquiry form. |
 | `css/style.css` | Navy/paper/gold token system, ruled layout, responsive rules, reduced-motion. |
 | `js/content.js` | **Single source of truth** for all copy, links, programme options and image slots. |
 | `js/components.js` | Reusable header, footer, media slot, button, section head and page renderers. |
@@ -24,6 +25,7 @@ Three pages. No build step, no framework, no paid dependency. Original prototype
 | `assets/program-admissions.jpg`, `assets/program-three-month.jpg` | Supplied posters for the About "Programmes & admissions" cards. |
 | `assets/support-syllabus.webp`, `support-doubt.jpg`, `support-revision.jpg`, `support-books.jpg` | Supplied images for the four About programme-support cards. |
 | `assets/course-school.jpg`, `course-jee-neet.png`, `course-classes-11-12.jpg`, `course-intensive.webp` | Supplied icons for the four Home course rows. |
+| `assets/book-ncert-tract.jpg`, `book-37-years.jpg`, `book-9th-foundation.jpg`, `book-10th-foundation.jpg` | Supplied book covers for the Publications page, resized to 700px wide. |
 | `robots.txt` | Crawler directive. |
 
 ## Content status
@@ -32,9 +34,11 @@ Populated from client-supplied information: institute name and tagline, subjects
 
 Email (`classeschemistry57@gmail.com`) and the Google Maps link are live in the config, with `mailto:`/`target="_blank"` links in the contact page and footer. The map frame now opens the supplied Google Maps URL in a new tab.
 
-The Home testimonial section has been replaced with a **Student Achievements** section holding the two supplied photos (BITS selections and NEET selections).
+The Home **Student Achievements** section holds the two supplied photos (BITS selections and NEET selections), followed by a **Student Testimonials** section with three clearly marked review placeholders and a configurable "Read All Google Reviews" button that opens in a new tab. No review text has been invented; real quotes must be entered in `js/content.js` → `home.reviews.items`.
 
-Social links were removed at the client's request. The About faculty section was replaced with "Programmes & admissions" using the two supplied posters. No bracketed image placeholders remain on the live pages; no names or reviews have been invented, and achievement captions carry no year.
+The new **Publications** page is driven by `js/content.js` → `publications.books`. Add an object to that array to publish another title without touching layout code. Covers are the four client-supplied images. Publisher, author biography and purchase links remain bracketed/empty until the client supplies them.
+
+Social links were removed at the client's request. The About faculty section was replaced with "Programmes & admissions" using the two supplied posters. No names, reviews or publication details have been invented, and achievement captions carry no year.
 
 ## Replace a placeholder
 
@@ -45,7 +49,7 @@ Social links were removed at the client's request. The About faculty section was
 
 ## Navigation and links
 
-- `Home` → `index.html` · `About` → `about.html` · `Courses` → `index.html#courses` · `Contact` → `contact.html`
+- `Home` → `index.html` · `About` → `about.html` · `Courses` → `index.html#courses` · `Publications` → `publications.html` · `Contact` → `contact.html`
 - `Admission Enquiry` and all CTAs → `contact.html#enquiry`
 - The homepage course selector carries the chosen programme to the form via `?course=…`.
 

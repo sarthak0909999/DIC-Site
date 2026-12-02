@@ -42,6 +42,15 @@
     );
   }
 
+  function externalButton(item, href, variant) {
+    if (!item || !href) return "";
+    return (
+      '<a class="btn ' + esc(variant || "btn--primary") + '" href="' + esc(href) +
+      '" target="_blank" rel="noopener">' + esc(item.label || "[LINK LABEL]") +
+      '<span class="btn__arrow" aria-hidden="true">&rarr;</span></a>'
+    );
+  }
+
   function sectionHead(eyebrow, title, description) {
     return (
       '<div class="section-head">' +
@@ -175,6 +184,16 @@
       );
     }).join("");
 
+    var reviews = h.reviews.items.map(function (item) {
+      return (
+        '<article class="review-card">' +
+        '<span class="review-card__mark" aria-hidden="true">&ldquo;</span>' +
+        '<p class="review-card__quote">' + esc(item.quote) + "</p>" +
+        '<div class="review-card__by"><strong>' + esc(item.name) + "</strong><span>" +
+        esc(item.course) + "</span></div></article>"
+      );
+    }).join("");
+
     return (
       '<section class="hero" id="home">' +
       '<div class="container hero-grid">' +
@@ -223,6 +242,14 @@
       '<section class="section" id="achievements"><div class="container">' +
       sectionHead(h.achievements.eyebrow, h.achievements.title, h.achievements.description) +
       '<div class="achievement-card-grid">' + achievements + "</div></div></section>" +
+
+      '<section class="section section--tint" id="reviews"><div class="container">' +
+      sectionHead(h.reviews.eyebrow, h.reviews.title, h.reviews.description) +
+      note(h.reviews.note) +
+      '<div class="review-grid">' + reviews + "</div>" +
+      '<div class="review-actions">' +
+      externalButton(h.reviews.button, h.reviews.googleReviewsUrl, "btn btn--primary") +
+      "</div></div></section>" +
 
       '<section class="admission-cta"><div class="container admission-cta__inner">' +
       '<div><p class="eyebrow eyebrow--light">' + esc(h.cta.eyebrow) + "</p>" +
@@ -383,7 +410,75 @@
     );
   }
 
-  var PAGES = { home: homePage, about: aboutPage, contact: contactPage };
+  function publicationsPage(c) {
+    var p = c.publications;
+
+    function bookMeta(book) {
+      return (
+        '<dl class="book-meta">' +
+        "<div><dt>Author</dt><dd>" + esc(book.author || "[AUTHOR]") + "</dd></div>" +
+        "<div><dt>Publisher</dt><dd>" + esc(book.publisher || "[PUBLISHER]") + "</dd></div>" +
+        "<div><dt>Subject</dt><dd>" + esc(book.subject || "[SUBJECT]") + "</dd></div>" +
+        "</dl>"
+      );
+    }
+
+    function bookPurchase(book, variant) {
+      return book.purchaseUrl ? externalButton({ label: "View Book" }, book.purchaseUrl, variant) : "";
+    }
+
+    var featured = p.books.filter(function (book) { return book.id === p.featuredId; })[0] || p.books[0];
+    var collection = p.books.filter(function (book) { return book.id !== featured.id; });
+
+    var cards = collection.map(function (book) {
+      return (
+        '<article class="book-card">' + mediaSlot(book.image, "book-cover") +
+        '<div class="book-card__body">' +
+        '<p class="book-card__subject">' + esc(book.subject || "[SUBJECT]") + "</p>" +
+        "<h3>" + esc(book.title || "[BOOK TITLE]") + "</h3>" +
+        bookMeta(book) +
+        "<p>" + esc(book.description || "[DESCRIPTION]") + "</p>" +
+        bookPurchase(book, "btn btn--text") +
+        "</div></article>"
+      );
+    }).join("");
+
+    return (
+      '<section class="page-hero page-hero--compact"><div class="container">' +
+      '<p class="eyebrow">' + esc(p.hero.eyebrow) + "</p>" +
+      "<h1>" + esc(p.hero.title) + "</h1>" +
+      '<p class="page-hero__lead">' + esc(p.hero.lead) + "</p></div></section>" +
+
+      '<section class="section"><div class="container">' +
+      '<p class="eyebrow">' + esc(p.featuredLabel) + "</p>" +
+      '<article class="featured-book">' +
+      '<div class="featured-book__cover">' + mediaSlot(featured.image, "book-cover") + "</div>" +
+      '<div class="featured-book__body">' +
+      "<h2>" + esc(featured.title || "[BOOK TITLE]") + "</h2>" +
+      bookMeta(featured) +
+      "<p>" + esc(featured.description || "[DESCRIPTION]") + "</p>" +
+      bookPurchase(featured, "btn btn--primary") +
+      "</div></article></div></section>" +
+
+      '<section class="section section--tint"><div class="container">' +
+      sectionHead(p.collectionEyebrow, p.collectionTitle) +
+      note(p.collectionNote) +
+      '<div class="book-grid">' + cards + "</div></div></section>" +
+
+      '<section class="section"><div class="container split">' +
+      '<div class="split__media">' + mediaSlot(p.author.image, "media-slot--portrait") + "</div>" +
+      '<div class="split__copy">' +
+      sectionHead(p.author.eyebrow, p.author.name) +
+      '<p class="author-role">' + esc(p.author.role) + "</p>" +
+      "<p>" + esc(p.author.bio) + "</p></div></div></section>" +
+
+      '<section class="admission-cta"><div class="container admission-cta__inner">' +
+      '<div><h2>' + esc(p.cta.title) + "</h2><p>" + esc(p.cta.body) + "</p></div>" +
+      linkButton(p.cta.button, "btn btn--light") + "</div></section>"
+    );
+  }
+
+  var PAGES = { home: homePage, about: aboutPage, publications: publicationsPage, contact: contactPage };
 
   function shell(page, c) {
     var render = PAGES[page] || homePage;
